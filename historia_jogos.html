@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>História - Estrangeiros na Colônia 🏴‍☠️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --gold: #f0c040;
+    --dark: #1a0e05;
+    --brown: #3d1f0a;
+    --ocean: #1a4a6b;
+    --ocean-light: #2a7ab5;
+    --parchment: #f5e6c8;
+    --red: #c0392b;
+    --green: #27ae60;
+    --white: #fff8ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ocean);
+    font-family: 'Nunito', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(42,122,181,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(26,14,5,0.5) 0%, transparent 50%);
+  }
+
+  header {
+    background: var(--dark);
+    border-bottom: 4px solid var(--gold);
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: 'Pirata One', cursive;
+    font-size: 2.2rem;
+    color: var(--gold);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    line-height: 1.2;
+  }
+
+  .subtitle { color: var(--parchment); font-size: 0.95rem; margin-top: 6px; opacity: 0.85; }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 18px 16px;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 2px solid rgba(240,192,64,0.3);
+  }
+
+  .nav-btn {
+    background: var(--brown);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .screen { display: none; padding: 20px 16px; max-width: 700px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  /* === APRENDA === */
+  .learn-card {
+    background: var(--parchment);
+    color: var(--dark);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-left: 6px solid var(--gold);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .learn-card h2 {
+    font-family: 'Pirata One', cursive;
+    font-size: 1.3rem;
+    color: var(--ocean);
+    margin-bottom: 10px;
+  }
+  .learn-card p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 8px; }
+  .learn-card .tag {
+    display: inline-block;
+    background: var(--ocean);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .fact-box {
+    background: rgba(26,74,107,0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    border-left: 3px solid var(--ocean-light);
+  }
+
+  /* === QUIZ === */
+  .quiz-box {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(240,192,64,0.4);
+    border-radius: 16px;
+    padding: 22px 18px;
+  }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    height: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #e67e22);
+    border-radius: 20px;
+    transition: width 0.4s;
+  }
+  .question-num { font-size: 0.8rem; color: rgba(255,248,238,0.6); margin-bottom: 6px; }
+  .question-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(240,192,64,0.3);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) { background: rgba(240,192,64,0.2); border-color: var(--gold); }
+  .option-btn.correct { background: rgba(39,174,96,0.3); border-color: var(--green); color: #afffcf; }
+  .option-btn.wrong { background: rgba(192,57,43,0.3); border-color: var(--red); color: #ffb3ad; }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(39,174,96,0.2); border: 1px solid var(--green); }
+  .feedback.wrong { background: rgba(192,57,43,0.2); border: 1px solid var(--red); }
+
+  .next-btn {
+    margin-top: 16px;
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: none;
+    transition: opacity 0.2s;
+  }
+  .next-btn.show { display: block; }
+  .next-btn:hover { opacity: 0.85; }
+
+  .score-display {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .score-display .big-score {
+    font-family: 'Pirata One', cursive;
+    font-size: 4rem;
+    color: var(--gold);
+  }
+  .score-display p { color: var(--parchment); margin: 10px 0; font-size: 1rem; }
+  .restart-btn {
+    margin-top: 20px;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 13px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* === VERDADE OU MITO === */
+  .mito-box {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(240,192,64,0.4);
+    border-radius: 16px;
+    padding: 22px 18px;
+  }
+  .mito-statement {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 24px;
+    line-height: 1.6;
+    min-height: 80px;
+    text-align: center;
+  }
+  .mito-btns { display: flex; gap: 14px; justify-content: center; }
+  .mito-btn {
+    flex: 1;
+    max-width: 160px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 3px solid;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mito-btn.verdade { background: rgba(39,174,96,0.15); border-color: var(--green); color: #afffcf; }
+  .mito-btn.mito { background: rgba(192,57,43,0.15); border-color: var(--red); color: #ffb3ad; }
+  .mito-btn:hover:not(:disabled) { transform: scale(1.05); }
+  .mito-btn:disabled { cursor: default; opacity: 0.7; }
+  .mito-score { text-align: center; font-size: 0.9rem; color: rgba(255,248,238,0.7); margin-bottom: 16px; }
+
+  /* === CRONOLOGIA === */
+  .crono-box {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(240,192,64,0.4);
+    border-radius: 16px;
+    padding: 22px 18px;
+  }
+  .crono-item {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(240,192,64,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    cursor: grab;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .crono-item:hover { border-color: var(--gold); background: rgba(240,192,64,0.15); }
+  .crono-item.dragging { opacity: 0.4; }
+  .crono-item.correct-pos { border-color: var(--green); background: rgba(39,174,96,0.2); }
+  .crono-item.wrong-pos { border-color: var(--red); background: rgba(192,57,43,0.2); }
+  .crono-num {
+    background: var(--gold);
+    color: var(--dark);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .check-btn {
+    width: 100%;
+    margin-top: 14px;
+    background: var(--ocean-light);
+    border: 2px solid var(--gold);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .check-btn:hover { background: var(--gold); color: var(--dark); }
+
+  .section-title {
+    font-family: 'Pirata One', cursive;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏴‍☠️ Estrangeiros na Colônia</h1>
+  <p class="subtitle">4º Ano · Prova de História · Jogue e aprenda juntas!</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showScreen('learn')">📖 Aprenda Primeiro</button>
+  <button class="nav-btn" onclick="showScreen('quiz')">🎯 Quiz</button>
+  <button class="nav-btn" onclick="showScreen('mito')">⚡ Verdade ou Mito</button>
+  <button class="nav-btn" onclick="showScreen('crono')">📅 Cronologia</button>
+</nav>
+
+<!-- APRENDA PRIMEIRO -->
+<div class="screen active" id="learn">
+  <div class="learn-card">
+    <span class="tag">⚓ Contexto</span>
+    <h2>Por que estrangeiros vieram ao Brasil?</h2>
+    <p>Depois que Portugal "descobriu" o Brasil em 1500, outros países da Europa ficaram com inveja das riquezas da terra. Franceses e holandeses tentaram tomar partes do Brasil para si!</p>
+    <div class="fact-box">💡 <b>Lembre:</b> O Brasil era muito rico em pau-brasil, açúcar e outras riquezas que todo mundo queria.</div>
+  </div>
+
+  <div class="learn-card">
+    <span class="tag">📜 1494</span>
+    <h2>Tratado de Tordesilhas</h2>
+    <p>Portugal e Espanha fizeram um acordo chamado <b>Tratado de Tordesilhas</b>. Eles dividiram o mundo em duas partes com uma linha imaginária.</p>
+    <p>🇵🇹 O lado esquerdo (incluindo o Brasil) ficou com <b>Portugal</b>.<br>🇪🇸 O lado direito ficou com a <b>Espanha</b>.</p>
+    <div class="fact-box">💡 Mas outros países como França e Holanda não aceitaram esse acordo e invadiram o Brasil mesmo assim!</div>
+  </div>
+
+  <div class="learn-card">
+    <span class="tag">🇫🇷 Franceses</span>
+    <h2>Os Franceses na América do Sul</h2>
+    <p>Os franceses foram os primeiros estrangeiros a invadir o Brasil. Em <b>1555</b>, eles ocuparam a <b>Baía de Guanabara</b> (onde é o Rio de Janeiro hoje) e chamaram de <b>"França Antártica"</b>.</p>
+    <p>Os franceses fizeram amizade com os índios <b>Tamoios</b> para lutar contra os portugueses.</p>
+    <p>Em <b>1565</b>, os portugueses fundaram a cidade do <b>Rio de Janeiro</b> e expulsaram os franceses em 1567.</p>
+    <div class="fact-box">💡 Os franceses também tentaram ocupar o Maranhão (1612), criando a "França Equinocial", mas também foram expulsos.</div>
+  </div>
+
+  <div class="learn-card">
+    <span class="tag">🇳🇱 Holandeses</span>
+    <h2>Os Holandeses no Brasil</h2>
+    <p>Os holandeses invadiram o Brasil em duas vezes:</p>
+    <p>1️⃣ Em <b>1624</b>: Invadiram a <b>Bahia</b>, mas foram expulsos pelos portugueses no ano seguinte.</p>
+    <p>2️⃣ Em <b>1630</b>: Invadiram <b>Pernambuco</b> com muito mais força. Dessa vez ficaram por muito tempo!</p>
+    <div class="fact-box">💡 Os holandeses queriam as fazendas de açúcar do Nordeste, que eram muito lucrativas.</div>
+  </div>
+
+  <div class="learn-card">
+    <span class="tag">👑 Maurício de Nassau</span>
+    <h2>A Nova Ocupação Holandesa</h2>
+    <p>Em <b>1637</b>, chegou ao Brasil um governador holandês famoso: <b>Maurício de Nassau</b>. Ele governou Pernambuco e foi muito querido, pois construiu pontes, hospitais e deixou a cidade mais bonita.</p>
+    <p>Mas em 1644 ele foi embora, e os holandeses passaram a tratar os brasileiros muito mal.</p>
+    <div class="fact-box">💡 Recife e Olinda foram as principais cidades holandesas no Brasil.</div>
+  </div>
+
+  <div class="learn-card">
+    <span class="tag">⚔️ 1645-1654</span>
+    <h2>O Fim da Ocupação Holandesa</h2>
+    <p>Em <b>1645</b>, os brasileiros (portugueses, índios e negros juntos) se revoltaram contra os holandeses. Essa revolta é chamada de <b>Insurreição Pernambucana</b>.</p>
+    <p>A batalha mais famosa foi a <b>Batalha dos Guararapes</b>. Os brasileiros venceram e em <b>1654</b> os holandeses foram definitivamente expulsos do Brasil.</p>
+    <div class="fact-box">💡 A Insurreição Pernambucana é considerada um dos primeiros movimentos de identidade brasileira, pois uniu pessoas de origens diferentes!</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz">
+  <div class="section-title">🎯 Quiz – Teste seu conhecimento!</div>
+  <div class="quiz-box">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="qProgress" style="width:0%"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<!-- VERDADE OU MITO -->
+<div class="screen" id="mito">
+  <div class="section-title">⚡ Verdade ou Mito?</div>
+  <div class="mito-box">
+    <div class="mito-score" id="mitoScore">Pontos: 0 | Rodada: 1/10</div>
+    <div class="mito-statement" id="mitoStatement">Carregando...</div>
+    <div class="mito-btns">
+      <button class="mito-btn verdade" id="btnVerdade" onclick="answerMito(true)">✅ Verdade</button>
+      <button class="mito-btn mito" id="btnMito" onclick="answerMito(false)">❌ Mito</button>
+    </div>
+    <div class="feedback" id="mitoFeedback"></div>
+    <button class="next-btn" id="mitoNext" onclick="nextMito()">Próxima ➜</button>
+  </div>
+</div>
+
+<!-- CRONOLOGIA -->
+<div class="screen" id="crono">
+  <div class="section-title">📅 Ordene os Eventos!</div>
+  <p style="color:var(--parchment);font-size:0.9rem;margin-bottom:14px;">Arraste os eventos para colocá-los em ordem cronológica (do mais antigo ao mais recente).</p>
+  <div class="crono-box">
+    <div id="cronoList"></div>
+    <button class="check-btn" onclick="checkCrono()">✅ Verificar Ordem</button>
+    <button class="check-btn" style="margin-top:10px;background:var(--brown);" onclick="shuffleCrono()">🔀 Embaralhar</button>
+    <div class="feedback" id="cronoFeedback" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<script>
+// ===== QUIZ DATA =====
+const questions = [
+  {
+    q: "Em que ano foi assinado o Tratado de Tordesilhas?",
+    opts: ["1500","1494","1530","1565"],
+    correct: 1,
+    exp: "O Tratado de Tordesilhas foi assinado em 1494, antes até da chegada de Cabral ao Brasil! Ele dividiu o mundo entre Portugal e Espanha."
+  },
+  {
+    q: "Qual país fez o Tratado de Tordesilhas com Portugal?",
+    opts: ["França","Holanda","Espanha","Inglaterra"],
+    correct: 2,
+    exp: "Portugal e Espanha dividiram o mundo com uma linha imaginária pelo Tratado de Tordesilhas."
+  },
+  {
+    q: "Os franceses ocuparam qual lugar no Brasil em 1555?",
+    opts: ["Bahia","Pernambuco","Baía de Guanabara","Maranhão"],
+    correct: 2,
+    exp: "Em 1555, os franceses ocuparam a Baía de Guanabara (atual Rio de Janeiro) e chamaram o lugar de 'França Antártica'."
+  },
+  {
+    q: "Em que ano os portugueses fundaram a cidade do Rio de Janeiro?",
+    opts: ["1555","1567","1565","1600"],
+    correct: 2,
+    exp: "A cidade do Rio de Janeiro foi fundada em 1565 pelos portugueses, justamente para expulsar os franceses!"
+  },
+  {
+    q: "Qual foi a primeira cidade brasileira que os holandeses invadiram?",
+    opts: ["Recife","Pernambuco","Rio de Janeiro","Bahia"],
+    correct: 3,
+    exp: "Em 1624, os holandeses invadiram a Bahia, mas foram expulsos no ano seguinte. A grande invasão foi em Pernambuco em 1630."
+  },
+  {
+    q: "Em que ano os holandeses invadiram Pernambuco?",
+    opts: ["1624","1630","1637","1645"],
+    correct: 1,
+    exp: "Os holandeses invadiram Pernambuco em 1630 e ficaram por mais de 20 anos!"
+  },
+  {
+    q: "Quem foi o famoso governador holandês que governou Pernambuco?",
+    opts: ["João Maurício","Maurício de Nassau","Pedro Álvares","Duarte Coelho"],
+    correct: 1,
+    exp: "Maurício de Nassau governou o Brasil holandês de 1637 a 1644. Ele foi querido por construir pontes e hospitais."
+  },
+  {
+    q: "Como se chama a revolta que expulsou os holandeses de Pernambuco?",
+    opts: ["Revolução Farroupilha","Inconfidência Mineira","Insurreição Pernambucana","Confederação do Equador"],
+    correct: 2,
+    exp: "A Insurreição Pernambucana (1645-1654) foi a revolta de portugueses, índios e negros que expulsou os holandeses do Brasil."
+  },
+  {
+    q: "Qual aliança os índios Tamoios fizeram durante as guerras com os portugueses?",
+    opts: ["Com os holandeses","Com os espanhóis","Com os franceses","Com os ingleses"],
+    correct: 2,
+    exp: "Os índios Tamoios se aliaram aos franceses para lutar contra os portugueses no Rio de Janeiro."
+  },
+  {
+    q: "Em que ano os holandeses foram definitivamente expulsos do Brasil?",
+    opts: ["1645","1650","1654","1660"],
+    correct: 2,
+    exp: "Em 1654, após a Insurreição Pernambucana e a Batalha dos Guararapes, os holandeses foram expulsos definitivamente do Brasil."
+  }
+];
+
+let qIndex = 0, qScore = 0;
+
+function renderQuiz() {
+  if (qIndex >= questions.length) {
+    const pct = Math.round(qScore/questions.length*100);
+    let msg = pct >= 80 ? "🏆 Excelente! Você arrasou!" : pct >= 60 ? "👍 Muito bem! Continue estudando!" : "📚 Continue praticando, você vai melhorar!";
+    document.getElementById('quizContent').innerHTML = `
+      <div class="score-display">
+        <div class="big-score">${qScore}/${questions.length}</div>
+        <p>${pct}% de acerto</p>
+        <p style="font-size:1.3rem;margin:14px 0;">${msg}</p>
+        <button class="restart-btn" onclick="restartQuiz()">🔄 Jogar Novamente</button>
+      </div>`;
+    document.getElementById('qProgress').style.width = '100%';
+    return;
+  }
+  const q = questions[qIndex];
+  document.getElementById('qProgress').style.width = ((qIndex/questions.length)*100)+'%';
+  document.getElementById('quizContent').innerHTML = `
+    <div class="question-num">Pergunta ${qIndex+1} de ${questions.length} · Pontos: ${qScore}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${q.opts.map((o,i)=>`<button class="option-btn" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div>
+    <div class="feedback" id="qFeedback"></div>
+    <button class="next-btn" id="qNext" onclick="nextQuestion()">Próxima ➜</button>
+  `;
+}
+
+function answerQuiz(i) {
+  const q = questions[qIndex];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('qFeedback');
+  const next = document.getElementById('qNext');
+  if (i === q.correct) {
+    btns[i].classList.add('correct');
+    qScore++;
+    fb.className = 'feedback show correct';
+    fb.innerHTML = `✅ <b>Correto!</b> ${q.exp}`;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    fb.className = 'feedback show wrong';
+    fb.innerHTML = `❌ <b>Errado.</b> ${q.exp}`;
+  }
+  next.classList.add('show');
+}
+
+function nextQuestion() { qIndex++; renderQuiz(); }
+function restartQuiz() { qIndex = 0; qScore = 0; renderQuiz(); }
+
+// ===== MITO DATA =====
+const mitoData = [
+  { s: "O Tratado de Tordesilhas foi feito entre Portugal e a França.", v: false, exp: "Foi entre Portugal e ESPANHA, em 1494." },
+  { s: "Os franceses chamaram sua colônia no Rio de Janeiro de 'França Antártica'.", v: true, exp: "Sim! Eles ocuparam a Baía de Guanabara em 1555 e deram esse nome." },
+  { s: "A cidade do Rio de Janeiro foi fundada pelos holandeses.", v: false, exp: "Foi fundada pelos PORTUGUESES em 1565, para expulsar os franceses." },
+  { s: "Os holandeses invadiram a Bahia antes de Pernambuco.", v: true, exp: "Verdade! Invadiram a Bahia em 1624, e Pernambuco em 1630." },
+  { s: "Maurício de Nassau governou o Brasil português.", v: false, exp: "Nassau governou o Brasil HOLANDÊS (Pernambuco) de 1637 a 1644." },
+  { s: "Os índios Tamoios se aliaram aos franceses contra os portugueses.", v: true, exp: "Sim! Os Tamoios fizeram aliança com os franceses na região do Rio de Janeiro." },
+  { s: "A Insurreição Pernambucana expulsou os franceses do Brasil.", v: false, exp: "A Insurreição Pernambucana expulsou os HOLANDESES, não os franceses." },
+  { s: "Os holandeses ficaram em Pernambuco por mais de 20 anos.", v: true, exp: "Verdade! De 1630 a 1654 = 24 anos de ocupação holandesa." },
+  { s: "A Batalha dos Guararapes foi uma vitória dos holandeses.", v: false, exp: "Pelo contrário! Os brasileiros venceram os holandeses na Batalha dos Guararapes." },
+  { s: "Portugueses, índios e negros lutaram juntos para expulsar os holandeses.", v: true, exp: "Sim! A Insurreição Pernambucana foi uma luta coletiva de vários povos." },
+];
+
+let mitoIndex = 0, mitoScore = 0;
+let mitoShuffled = [];
+
+function initMito() {
+  mitoShuffled = [...mitoData].sort(() => Math.random()-0.5);
+  mitoIndex = 0; mitoScore = 0;
+  showMito();
+}
+
+function showMito() {
+  if (mitoIndex >= mitoShuffled.length) {
+    document.getElementById('mitoStatement').textContent = `Fim! Você acertou ${mitoScore} de ${mitoShuffled.length}! 🎉`;
+    document.getElementById('btnVerdade').style.display = 'none';
+    document.getElementById('btnMito').style.display = 'none';
+    document.getElementById('mitoNext').textContent = '🔄 Jogar Novamente';
+    document.getElementById('mitoNext').classList.add('show');
+    document.getElementById('mitoNext').onclick = () => { document.getElementById('btnVerdade').style.display=''; document.getElementById('btnMito').style.display=''; initMito(); };
+    return;
+  }
+  document.getElementById('mitoScore').textContent = `Pontos: ${mitoScore} | Rodada: ${mitoIndex+1}/${mitoShuffled.length}`;
+  document.getElementById('mitoStatement').textContent = mitoShuffled[mitoIndex].s;
+  document.getElementById('btnVerdade').disabled = false;
+  document.getElementById('btnMito').disabled = false;
+  document.getElementById('mitoFeedback').className = 'feedback';
+  document.getElementById('mitoNext').classList.remove('show');
+}
+
+function answerMito(answer) {
+  const item = mitoShuffled[mitoIndex];
+  document.getElementById('btnVerdade').disabled = true;
+  document.getElementById('btnMito').disabled = true;
+  const fb = document.getElementById('mitoFeedback');
+  if (answer === item.v) {
+    mitoScore++;
+    fb.className = 'feedback show correct';
+    fb.innerHTML = `✅ <b>Correto!</b> ${item.exp}`;
+  } else {
+    fb.className = 'feedback show wrong';
+    fb.innerHTML = `❌ <b>Errado.</b> ${item.exp}`;
+  }
+  document.getElementById('mitoNext').classList.add('show');
+  document.getElementById('mitoNext').onclick = nextMito;
+}
+
+function nextMito() { mitoIndex++; showMito(); }
+
+// ===== CRONO DATA =====
+const cronoCorrect = [
+  { year: 1494, text: "Tratado de Tordesilhas entre Portugal e Espanha" },
+  { year: 1555, text: "Franceses ocupam a Baía de Guanabara (França Antártica)" },
+  { year: 1565, text: "Fundação da cidade do Rio de Janeiro pelos portugueses" },
+  { year: 1624, text: "Holandeses invadem a Bahia" },
+  { year: 1630, text: "Holandeses invadem Pernambuco" },
+  { year: 1637, text: "Maurício de Nassau chega para governar o Brasil holandês" },
+  { year: 1645, text: "Início da Insurreição Pernambucana" },
+  { year: 1654, text: "Holandeses são definitivamente expulsos do Brasil" },
+];
+
+let cronoOrder = [];
+let dragSrc = null;
+
+function initCrono() {
+  cronoOrder = [...cronoCorrect].sort(()=>Math.random()-0.5);
+  renderCrono();
+}
+
+function renderCrono() {
+  const list = document.getElementById('cronoList');
+  list.innerHTML = '';
+  cronoOrder.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'crono-item';
+    div.draggable = true;
+    div.dataset.i = i;
+    div.innerHTML = `<div class="crono-num">${i+1}</div><span>${item.text}</span>`;
+    div.addEventListener('dragstart', e => { dragSrc = i; div.classList.add('dragging'); });
+    div.addEventListener('dragend', () => div.classList.remove('dragging'));
+    div.addEventListener('dragover', e => e.preventDefault());
+    div.addEventListener('drop', e => {
+      e.preventDefault();
+      if (dragSrc === i) return;
+      const tmp = cronoOrder[dragSrc];
+      cronoOrder[dragSrc] = cronoOrder[i];
+      cronoOrder[i] = tmp;
+      document.getElementById('cronoFeedback').className = 'feedback';
+      renderCrono();
+    });
+    list.appendChild(div);
+  });
+}
+
+function checkCrono() {
+  const items = document.querySelectorAll('.crono-item');
+  let allCorrect = true;
+  cronoOrder.forEach((item, i) => {
+    if (item.year === cronoCorrect[i].year) {
+      items[i].classList.add('correct-pos');
+      items[i].classList.remove('wrong-pos');
+    } else {
+      items[i].classList.add('wrong-pos');
+      items[i].classList.remove('correct-pos');
+      allCorrect = false;
+    }
+  });
+  const fb = document.getElementById('cronoFeedback');
+  if (allCorrect) {
+    fb.className = 'feedback show correct';
+    fb.innerHTML = '🏆 <b>Perfeito!</b> Você colocou todos os eventos na ordem correta!';
+  } else {
+    fb.className = 'feedback show wrong';
+    fb.innerHTML = '❌ Ainda não está certo. Os eventos em <b style="color:#afffcf">verde</b> estão corretos. Continue tentando! Arraste os eventos para reordenar.';
+  }
+}
+
+function shuffleCrono() {
+  cronoOrder = [...cronoCorrect].sort(()=>Math.random()-0.5);
+  document.getElementById('cronoFeedback').className = 'feedback';
+  renderCrono();
+}
+
+// ===== NAV =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'quiz' && qIndex === 0) renderQuiz();
+  if (id === 'mito') initMito();
+  if (id === 'crono') initCrono();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
